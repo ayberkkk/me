@@ -57,10 +57,12 @@ export function RevealText({ text, scrollerRef, className = "" }) {
 /* Görünce sayarak yükselen sayı */
 export function CountUp({ to, suffix = "" }) {
   const ref = useRef(null);
-  const [v, setV] = useState(0);
+  // Sunucu HTML'inde gerçek değer olsun (Google/AI "0+" görmesin); animasyon tarayıcıda 0'dan başlar
+  const [v, setV] = useState(to);
   useEffect(() => {
     const el = ref.current;
     if (!el) return;
+    setV(0);
     let raf;
     const io = new IntersectionObserver(([e]) => {
       if (!e.isIntersecting) return;

@@ -248,6 +248,7 @@ export default function Portfolio() {
           <a href="mailto:ayberktiglii@gmail.com" className="hidden md:block absolute right-[4%] top-[46%] opacity-60 hover:opacity-100 float-y" style={{ animationDelay: "-4s" }}><FiMail size={26} /></a>
 
           <h1 className="text-center font-black uppercase tracking-[-0.045em] leading-[0.86] text-[13vw] md:text-[clamp(44px,9.4vw,160px)] select-none">
+            <span className="sr-only">Ayberk Tığlı — </span>
             {[
               <>WEB &amp; API</>,
               <>FULL<Bolt />STACK</>,
