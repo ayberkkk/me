@@ -19,7 +19,7 @@ const fraunces = Fraunces({
 const SITE_URL = "https://ayberktigli.com";
 const TITLE = "Ayberk Tığlı - Full-Stack Developer";
 const DESCRIPTION =
-  "Ayberk Tığlı, Laravel ve Next.js ile kurumsal site, e-ticaret ve B2B platformlar geliştiren Türkiye merkezli Full-Stack Developer. Full-Stack Developer from Türkiye.";
+  "Ayberk Tığlı is a Full-Stack Developer in Türkiye building corporate websites, e-commerce and B2B platforms with Laravel, Next.js and TypeScript.";
 
 export const metadata = {
   metadataBase: new URL(SITE_URL),
