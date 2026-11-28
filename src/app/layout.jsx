@@ -3,8 +3,9 @@ import "../styles/globals.css";
 import { Inter, Fraunces, Alex_Brush } from "next/font/google";
 
 const inter = Inter({
-  subsets: ["latin"],
+  subsets: ["latin", "latin-ext"],
   display: "swap",
+  variable: "--font-inter",
 });
 
 const script = Alex_Brush({ subsets: ["latin"], weight: "400", display: "swap", variable: "--font-script" });
@@ -69,7 +70,7 @@ export const viewport = {
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en" className={`${inter.className} ${fraunces.variable} ${script.variable}`} suppressHydrationWarning>
+    <html lang="en" className={`${inter.className} ${inter.variable} ${fraunces.variable} ${script.variable}`} suppressHydrationWarning>
       <body suppressHydrationWarning>
         <script
           type="application/ld+json"

@@ -140,7 +140,7 @@ export function GlowMarquee({ items, reverse = false, duration = 50 }) {
       <div ref={track} className="glow-run flex w-max gap-6 md:gap-10" style={{ animationDuration: `${duration}s`, animationDirection: reverse ? "reverse" : "normal" }}>
         {row.map((it, i) => (
           <div key={i} data-g data-c={it.color} className="flex items-center gap-3 px-5 py-3 rounded-2xl border text-xl md:text-3xl font-semibold whitespace-nowrap" style={{ borderColor: "var(--line)", transition: "color .3s", opacity: 0.28 }}>
-            <it.Icon className="shrink-0" />
+            <it.Icon className="shrink-0" aria-hidden="true" focusable="false" />
             {it.name}
           </div>
         ))}
