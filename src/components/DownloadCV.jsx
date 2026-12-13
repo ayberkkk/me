@@ -6,7 +6,7 @@ const Download = ({ showAsFixed = true }) => {
   const { t, i18n } = useTranslation();
 
   const downloadCV = () => {
-    const cvFileName = i18n.language === "tr" ? "Aybek-Tigli-TR.pdf" : "Aybek-Tigli-EN.pdf";
+    const cvFileName = i18n.language === "tr" ? "Ayberk-Tigli-TR.pdf" : "Ayberk-Tigli-EN.pdf";
     const cvFilePath = `/${cvFileName}`;
     const a = document.createElement("a");
     a.href = cvFilePath;

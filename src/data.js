@@ -14,7 +14,7 @@ export const skillCategories = [
 ];
 
 export const contactLinks = [
-  { label: "Email", value: "ayberktiglii@gmail.com", href: "mailto:ayberktiglii@gmail.com" },
+  { label: "Email", value: "contact@ayberktigli.com", href: "mailto:contact@ayberktigli.com" },
   { label: "LinkedIn", value: "ayberk-tigli", href: "https://www.linkedin.com/in/ayberk-tigli/" },
   { label: "GitHub", value: "ayberkkk", href: "https://github.com/ayberkkk" },
 ];

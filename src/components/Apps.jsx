@@ -172,7 +172,7 @@ export function ContactApp() {
 
 export function CvApp() {
   const { lang, u } = useL();
-  const file = `/Aybek-Tigli-${lang === "tr" ? "TR" : "EN"}.pdf`;
+  const file = `/Ayberk-Tigli-${lang === "tr" ? "TR" : "EN"}.pdf`;
   return (
     <div className="h-full flex flex-col bg-[#525659]">
       <iframe src={file} title="CV" className="flex-1 w-full bg-white" />

@@ -25,14 +25,14 @@ const T = {
     home: "Home", about: "About", contact: "Contact", experience: "Experience", skills: "Skills",
     hi: "Hi, I'm Ayberk Tığlı. I build fast, scalable web products.",
     open: "Open to new projects, working with Laravel & Next.js.",
-    avail: "Available for opportunity", loc: "Türkiye", resume: "View Resume", back: "Back",
+    avail: "Available for opportunity", loc: "Türkiye", resume: "View Resume", cta: "Get in touch", back: "Back",
     hello: "hello",
   },
   tr: {
     home: "Ana Sayfa", about: "Hakkımda", contact: "İletişim", experience: "Deneyim", skills: "Yetenekler",
     hi: "Merhaba, ben Ayberk Tığlı. Hızlı ve ölçeklenebilir web ürünleri geliştiriyorum.",
     open: "Yeni projelere açığım, Laravel ve Next.js ile çalışıyorum.",
-    avail: "Yeni fırsatlara açığım", loc: "Türkiye", resume: "CV'yi Gör", back: "Geri",
+    avail: "Yeni fırsatlara açığım", loc: "Türkiye", resume: "CV'yi Gör", cta: "İletişime geç", back: "Geri",
     hello: "merhaba",
   },
 };
@@ -135,7 +135,8 @@ export default function Portfolio() {
 
   useEffect(() => {
     try { const d = localStorage.getItem("dark"); if (d !== null) setDark(d === "1"); } catch {}
-    const id = setTimeout(() => setIntro(false), 2600);
+    try { localStorage.setItem("introSeen", "1"); } catch {}
+    const id = setTimeout(() => setIntro(false), 1000);
     return () => clearTimeout(id);
   }, []);
 
@@ -168,7 +169,7 @@ export default function Portfolio() {
 
   const resume = () => {
     const a = document.createElement("a");
-    a.href = `/Aybek-Tigli-${lang === "tr" ? "TR" : "EN"}.pdf`;
+    a.href = `/Ayberk-Tigli-${lang === "tr" ? "TR" : "EN"}.pdf`;
     a.download = "";
     a.click();
   };
@@ -191,7 +192,7 @@ export default function Portfolio() {
         style={{ background: `radial-gradient(600px circle at ${pos.x}% ${pos.y}%, ${dark ? "rgba(255,255,255,0.07)" : "rgba(0,0,0,0.05)"}, transparent 60%)` }} />
 
       {/* Intro */}
-      <div className={`fixed inset-0 z-[100] flex items-center justify-center transition-transform duration-[900ms] ease-[cubic-bezier(0.76,0,0.24,1)] ${intro ? "translate-y-0" : "-translate-y-full"}`} style={{ background: "var(--bg)" }}>
+      <div aria-hidden="true" className={`intro-overlay fixed inset-0 z-[100] flex items-center justify-center transition-transform duration-700 ease-[cubic-bezier(0.76,0,0.24,1)] ${intro ? "translate-y-0" : "-translate-y-full"}`} style={{ background: "var(--bg)" }}>
         <p className="script-font text-7xl md:text-9xl intro-write">{tr.hello}</p>
       </div>
 
@@ -243,10 +244,11 @@ export default function Portfolio() {
           <p className="hidden md:block absolute left-[3%] top-[2%] w-44 text-left text-[11px] leading-relaxed tracking-[0.18em] uppercase" style={{ color: "var(--soft)" }}>{tr.hi}</p>
           <p className="hidden md:block absolute right-[3%] -bottom-[6%] w-52 text-[11px] leading-relaxed tracking-[0.18em] uppercase" style={{ color: "var(--soft)" }}>{tr.open}</p>
 
-          <a href="https://github.com/ayberkkk" target="_blank" rel="noopener noreferrer" className="hidden md:block absolute right-[10%] top-[2%] opacity-60 hover:opacity-100 float-y"><FiGithub size={26} /></a>
-          <a href="https://www.linkedin.com/in/ayberk-tigli/" target="_blank" rel="noopener noreferrer" className="hidden md:block absolute left-[7%] top-[46%] opacity-60 hover:opacity-100 float-y" style={{ animationDelay: "-2s" }}><FiLinkedin size={26} /></a>
-          <a href="mailto:ayberktiglii@gmail.com" className="hidden md:block absolute right-[4%] top-[46%] opacity-60 hover:opacity-100 float-y" style={{ animationDelay: "-4s" }}><FiMail size={26} /></a>
+          <a href="https://github.com/ayberkkk" target="_blank" rel="noopener noreferrer" aria-label="GitHub" className="hidden md:block absolute right-[10%] top-[2%] opacity-60 hover:opacity-100 float-y"><FiGithub size={26} /></a>
+          <a href="https://www.linkedin.com/in/ayberk-tigli/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" className="hidden md:block absolute left-[7%] top-[46%] opacity-60 hover:opacity-100 float-y" style={{ animationDelay: "-2s" }}><FiLinkedin size={26} /></a>
+          <a href="mailto:contact@ayberktigli.com" aria-label="Email" className="hidden md:block absolute right-[4%] top-[46%] opacity-60 hover:opacity-100 float-y" style={{ animationDelay: "-4s" }}><FiMail size={26} /></a>
 
+          <p className="md:hidden text-center text-base leading-relaxed px-4 mb-8" style={{ color: "var(--soft)" }}>{tr.hi}</p>
           <h1 className="text-center font-black uppercase tracking-[-0.045em] leading-[0.86] text-[13vw] md:text-[clamp(44px,9.4vw,160px)] select-none">
             <span className="sr-only">Ayberk Tığlı — </span>
             {[
@@ -255,14 +257,21 @@ export default function Portfolio() {
               <>DEVEL<Code />OPER</>,
             ].map((line, i) => (
               <span key={i} className="block overflow-hidden pb-[0.04em]">
-                <span className={`block bg-gradient-to-r ${gradText} bg-clip-text text-transparent line-up`} style={{ animationDelay: `${2.4 + i * 0.12}s` }}>{line}</span>
+                <span className={`block bg-gradient-to-r ${gradText} bg-clip-text text-transparent line-up`} style={{ animationDelay: `calc(var(--intro-delay) + ${i * 0.12}s)` }}>{line}</span>
               </span>
             ))}
           </h1>
-          <div className="md:hidden flex justify-center gap-8 mt-10 opacity-70">
+          <div className="flex flex-wrap justify-center gap-3 mt-10 md:mt-12">
+            <button onClick={() => go("contact")} className="h-12 px-6 rounded-full bg-[var(--fg)] text-[var(--bg)] text-sm font-semibold hover:opacity-85 transition-opacity">{tr.cta}</button>
+            <button onClick={resume} className="group flex items-center gap-2 h-12 px-6 rounded-full border text-sm font-semibold hover:bg-[var(--pill)] transition-colors" style={{ borderColor: "var(--line)" }}>
+              {tr.resume}
+              <FiArrowUpRight aria-hidden="true" className="group-hover:rotate-45 transition-transform duration-500" />
+            </button>
+          </div>
+          <div className="md:hidden flex justify-center gap-8 mt-8 opacity-70">
             <a href="https://github.com/ayberkkk" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><FiGithub size={24} /></a>
             <a href="https://www.linkedin.com/in/ayberk-tigli/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><FiLinkedin size={24} /></a>
-            <a href="mailto:ayberktiglii@gmail.com" aria-label="Email"><FiMail size={24} /></a>
+            <a href="mailto:contact@ayberktigli.com" aria-label="Email"><FiMail size={24} /></a>
           </div>
         </div>
       </main>
@@ -270,10 +279,6 @@ export default function Portfolio() {
       {/* Footer */}
       <footer className="absolute bottom-0 inset-x-0 z-20 px-6 md:px-32 pb-6 flex items-center justify-between">
         <span className="text-[11px] tracking-[0.3em] uppercase" style={{ color: "var(--soft)" }}>{tr.loc} — {new Date().getFullYear()}</span>
-        <button onClick={resume} className="group flex items-center gap-3 h-12 rounded-full bg-white text-black pl-2 pr-2 hover:pl-6 transition-all duration-500">
-          <span className="max-w-0 overflow-hidden whitespace-nowrap text-sm font-semibold group-hover:max-w-[140px] transition-all duration-500">{tr.resume}</span>
-          <span className="w-8 h-8 flex items-center justify-center group-hover:rotate-45 transition-transform duration-500"><FiArrowUpRight size={20} /></span>
-        </button>
       </footer>
       </section>
 

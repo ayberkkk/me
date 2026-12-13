@@ -63,6 +63,17 @@ const personJsonLd = {
   sameAs: ["https://github.com/ayberkkk", "https://www.linkedin.com/in/ayberk-tigli/"],
 };
 
+// Google'ın arama sonucunda site adını doğru göstermesi için
+const websiteJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  name: "Ayberk Tığlı",
+  alternateName: "ayberktigli.com",
+  url: `${SITE_URL}/`,
+};
+
+const introScript = `try{if(localStorage.getItem("introSeen")||matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.dataset.intro="seen"}catch(e){}`;
+
 export const viewport = {
   width: "device-width",
   initialScale: 1,
@@ -72,9 +83,10 @@ export default function RootLayout({ children }) {
   return (
     <html lang="en" className={`${inter.className} ${inter.variable} ${fraunces.variable} ${script.variable}`} suppressHydrationWarning>
       <body suppressHydrationWarning>
+        <script dangerouslySetInnerHTML={{ __html: introScript }} />
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd).replace(/</g, "\\u003c") }}
+          dangerouslySetInnerHTML={{ __html: JSON.stringify([personJsonLd, websiteJsonLd]).replace(/</g, "\\u003c") }}
         />
         <Providers>
           {children}

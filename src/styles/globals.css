@@ -449,7 +449,11 @@ html, body { height: 100%; overflow: hidden; }
 /* Portfolio hero */
 .script-font { font-family: var(--font-script), cursive; }
 @keyframes introWrite { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
-.intro-write { animation: introWrite 1.4s 0.3s cubic-bezier(0.6, 0, 0.2, 1) both; }
+/* "hello" açılışı sadece ilk ziyarette; data-intro layout.jsx'teki script ile boyamadan önce set edilir */
+:root { --intro-delay: 0.9s; }
+html[data-intro="seen"] { --intro-delay: 0.1s; }
+html[data-intro="seen"] .intro-overlay { display: none; }
+.intro-write { animation: introWrite 0.8s 0.1s cubic-bezier(0.6, 0, 0.2, 1) both; }
 @keyframes lineUp { from { transform: translateY(105%); } to { transform: translateY(0); } }
 .line-up { animation: lineUp 1s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
 @keyframes floatY { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }

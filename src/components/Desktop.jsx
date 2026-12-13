@@ -249,7 +249,7 @@ export default function Desktop() {
   const loc = lang === "tr" ? "tr-TR" : "en-US";
   const time = now ? now.toLocaleString(loc, { weekday: "short", day: "numeric", month: "short" }) + "  " + now.toLocaleTimeString(loc, { hour: "2-digit", minute: "2-digit" }) : "";
 
-  const doDownload = () => { const a = document.createElement("a"); a.href = `/Aybek-Tigli-${lang === "tr" ? "TR" : "EN"}.pdf`; a.download = ""; a.click(); };
+  const doDownload = () => { const a = document.createElement("a"); a.href = `/Ayberk-Tigli-${lang === "tr" ? "TR" : "EN"}.pdf`; a.download = ""; a.click(); };
 
   const appleItems = [
     { l: u.aboutMac, run: () => open("settings") },

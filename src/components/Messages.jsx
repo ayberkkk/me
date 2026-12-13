@@ -117,7 +117,7 @@ function buildMessages(id, c, t, lang, goTo) {
     add(
       <div className="flex justify-start msg-in">
         <a
-          href={`/Aybek-Tigli-${lang === "tr" ? "TR" : "EN"}.pdf`}
+          href={`/Ayberk-Tigli-${lang === "tr" ? "TR" : "EN"}.pdf`}
           download
           className="inline-flex items-center gap-2 px-5 py-3 rounded-[20px] rounded-bl-md bg-[#0b84ff] text-white text-sm font-medium hover:bg-[#0a74e0] transition-colors"
         >
